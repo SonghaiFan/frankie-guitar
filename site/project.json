@@ -131,9 +131,9 @@
           "Instrument setup: tuning, capo, spelling, scale and left-handed orientation."
         ]
       ],
-      "runtime_title": "Use it online, or run it locally",
+      "runtime_title": "Use it in the browser",
       "runtime_heading": "No account or API key",
-      "runtime": "The chord search and audio synthesis run in the browser. The online app opens directly. For local use, install Node.js, then run these commands in the repository:",
+      "runtime": "The chord search and audio synthesis run in the browser. The online app opens directly.",
       "limits_heading": "What to expect",
       "limits": [
         "This is a chord explorer, not a microphone tuner or a course with scored exercises. Playback is synthesized audio, not a guitar recording.",
@@ -214,9 +214,9 @@
           "乐器设置：调弦、变调夹、音名拼写、音阶与左手方向。"
         ]
       ],
-      "runtime_title": "在线使用，也可以本地运行",
+      "runtime_title": "在浏览器中直接使用",
       "runtime_heading": "无需账户或 API key",
-      "runtime": "和弦搜索与声音合成都在浏览器运行。在线应用可直接打开。本地使用先安装 Node.js，再在仓库目录执行：",
+      "runtime": "和弦搜索与声音合成都在浏览器运行，在线应用可直接打开。",
       "limits_heading": "使用范围与限制",
       "limits": [
         "这是和弦探索工具，不是通过麦克风识音的调音器，也不是带评分练习的课程。播放为合成音，不是吉他录音。",

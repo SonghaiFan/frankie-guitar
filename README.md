@@ -4,46 +4,58 @@
 
 <p align="center">查找和弦，比较不同指型，查看音符在指板上的位置。</p>
 
-<p align="center"><a href="https://songhaifan.github.io/frankie-guitar/">Introduction / 项目介绍</a> · <a href="https://timber-chord-finder.vercel.app">Open app / 打开应用</a> · <a href="docs/guide.md">Guide / 使用指南</a></p>
+<p align="center"><a href="https://songhaifan.github.io/frankie-guitar/">Introduction / 项目介绍</a> · <a href="https://timber-chord-finder.vercel.app">Open app / 打开应用</a> · <a href="https://github.com/SonghaiFan/frankie-guitar/issues">Issues</a></p>
 
 <p align="center"><img src="docs/readme/assets/current-mobile.png" width="320" alt="Frankie Guitar — actual application interface"></p>
 
-## What it does / 可以做什么
+## Quick Start / 本地运行
 
-- Choose a root, chord quality and bass note, then browse available voicings.<br>选择根音、和弦类型与低音，浏览可用指型。
-- Adjust tuning, capo and handedness to match your instrument.<br>按自己的乐器调整调弦、变调夹与惯用手。
-- Show chord notes, intervals and scale positions on the fretboard.<br>在指板上显示和弦音、音程与音阶位置。
+Requires Node.js and npm. No environment variables or API keys are needed.
 
-## Run locally / 本地运行
+需要 Node.js 与 npm，无需配置环境变量或 API key。
 
 ```sh
+git clone https://github.com/SonghaiFan/frankie-guitar.git
+cd frankie-guitar
 npm ci
 npm run dev
 ```
 
 Open the local URL printed by Vite.
 
-打开 Vite 输出的本地地址。
+打开 Vite 输出的本地地址即可访问。
 
-## Before you start / 开始之前
+## Architecture & Structure / 技术栈与目录结构
 
-Tuning, capo and left-handed settings change how the fretboard is displayed. The project guide lists supported tunings, controls and source locations.
+Built with React, TypeScript, Vite, and the Web Audio API for client-side chord search, fretboard visualization, and synthesized playback.
 
-调弦、变调夹和左手模式会改变指板的显示方式。支持的调弦、操作与源码位置见项目指南。
+采用 React、TypeScript、Vite 与 Web Audio API 构建，在浏览器端完成和弦搜索、指板绘制与音频合成。
 
-## For developers / 开发说明
+- `components/` — Fretboard, chord controls, horizontal wheel roller, and wood-grain UI components.<br>`components/` — 指板、和弦控件、横向滚轮与木纹界面组件。
+- `utils/` — Chord voicing search (`chordEngine.ts`) and Web Audio synthesis (`audioEngine.ts`).<br>`utils/` — 和弦指型搜索（`chordEngine.ts`）与 Web Audio 音频合成（`audioEngine.ts`）。
+- `App.tsx`, `constants.ts`, `types.ts` — Application state, tunings, scale/chord definitions, and shared TypeScript types.<br>`App.tsx`、`constants.ts`、`types.ts` — 应用状态、调弦与音阶/和弦定义及共享类型。
+- `public/` — Static icons, lockups, and web app manifest.<br>`public/` — 静态图标、品牌图形与 Web Manifest。
+- `docs/` & `site/` — [Project guide](docs/guide.md), README artwork, and the standalone GitHub Pages generator.<br>`docs/` 与 `site/` — [项目指南](docs/guide.md)、README 素材以及独立的 GitHub Pages 生成脚本。
 
-```sh
-npm run build
-```
+## Development & Testing / 开发与测试
 
-[Project guide / 项目指南](docs/guide.md) · [Artwork / 视觉素材](docs/readme/README.md)
+| Command / 命令 | Script / 实际脚本 | Description / 说明 |
+| --- | --- | --- |
+| `npm run dev` | `vite` | Start the local Vite development server / 启动本地开发服务器 |
+| `npm run build` | `vite build` | Build the production bundle into `dist/` / 构建生产包到 `dist/` |
+| `npm run preview` | `vite preview` | Preview the production build locally / 本地预览生产构建结果 |
 
-## License / 许可
+## Contributing / 参与贡献
 
-Original code is available under the [MIT license](LICENSE). Some assets keep their own licences; see [third-party notices](THIRD_PARTY_NOTICES.md).
+1. Fork this repository and create a feature or fix branch from `main`.<br>Fork 本仓库并从 `main` 创建功能或修复分支。
+2. Keep changes focused and verify them with `npm run build` before opening a pull request.<br>保持改动聚焦，提交 PR 前使用 `npm run build` 验证构建通过。
+3. Open a pull request describing the motivation, behavior changes, and any relevant screenshots.<br>发起 Pull Request，说明改动背景、行为变化以及必要的界面截图。
 
-原创代码采用 [MIT 许可](LICENSE)。部分素材保留各自的许可，见[第三方声明](THIRD_PARTY_NOTICES.md)。
+## License / 许可证
+
+Original code is licensed under the [MIT License](LICENSE). Third-party assets retain their own licenses; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
+原创代码采用 [MIT 许可证](LICENSE)。第三方素材保留各自许可，详见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
 
 ---
 
