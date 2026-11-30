@@ -2,17 +2,19 @@
 
 <p align="center"><b>Find a chord, compare its voicings, and see where the notes sit on the fretboard.</b></p>
 
-<p align="center"><a href="https://songhaifan.github.io/frankie-guitar/">Introduction</a> · <a href="https://timber-chord-finder.vercel.app">Open app</a> · <a href="docs/guide.md">Guide</a> · <a href="README.zh-CN.md">中文</a></p>
+<p align="center">查找和弦，比较不同指型，查看音符在指板上的位置。</p>
+
+<p align="center"><a href="https://songhaifan.github.io/frankie-guitar/">Introduction / 项目介绍</a> · <a href="https://timber-chord-finder.vercel.app">Open app / 打开应用</a> · <a href="docs/guide.md">Guide / 使用指南</a></p>
 
 <p align="center"><img src="docs/readme/assets/current-mobile.png" width="320" alt="Frankie Guitar — actual application interface"></p>
 
-## What it does
+## What it does / 可以做什么
 
-- Choose a root, chord quality and bass note, then browse available voicings.
-- Adjust tuning, capo and handedness to match your instrument.
-- Show chord notes, intervals and scale positions on the fretboard.
+- Choose a root, chord quality and bass note, then browse available voicings.<br>选择根音、和弦类型与低音，浏览可用指型。
+- Adjust tuning, capo and handedness to match your instrument.<br>按自己的乐器调整调弦、变调夹与惯用手。
+- Show chord notes, intervals and scale positions on the fretboard.<br>在指板上显示和弦音、音程与音阶位置。
 
-## Run locally
+## Run locally / 本地运行
 
 ```sh
 npm ci
@@ -21,21 +23,27 @@ npm run dev
 
 Open the local URL printed by Vite.
 
-## Before you start
+打开 Vite 输出的本地地址。
+
+## Before you start / 开始之前
 
 Tuning, capo and left-handed settings change how the fretboard is displayed. The project guide lists supported tunings, controls and source locations.
 
-## For developers
+调弦、变调夹和左手模式会改变指板的显示方式。支持的调弦、操作与源码位置见项目指南。
+
+## For developers / 开发说明
 
 ```sh
 npm run build
 ```
 
-[Project guide](docs/guide.md) · [Artwork](docs/readme/README.md)
+[Project guide / 项目指南](docs/guide.md) · [Artwork / 视觉素材](docs/readme/README.md)
 
-## License
+## License / 许可
 
 Original code is available under the [MIT license](LICENSE). Some assets keep their own licences; see [third-party notices](THIRD_PARTY_NOTICES.md).
+
+原创代码采用 [MIT 许可](LICENSE)。部分素材保留各自的许可，见[第三方声明](THIRD_PARTY_NOTICES.md)。
 
 ---
 
