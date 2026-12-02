@@ -5,6 +5,29 @@ The user wants a companion essay, with one real app visual, then substantive mus
 and implementation context. No new agent was delegated; the same Guitar agent
 performed this research, following the user's one-agent-per-app instruction.
 
+## Current-release audio supersession
+
+Verified during the Pages release on 2026-12-02: the App audio implementation
+changed after the original research snapshot. The original ledger below records
+`6f47f99` faithfully, but its triangle-oscillator/low-pass synthesis subsection
+and the corresponding “not a sampled guitar” limitation are historical and are
+superseded for the current public page.
+
+Current audio source:
+[recorded-note engine at bb992bd](https://github.com/SonghaiFan/frankie-guitar/blob/bb992bd40f43e97c5b960aba6f93da0112349ce7/utils/audioEngine.ts).
+Lines 7-10 define the unchanged standard MIDI basis and recorded range 38-80
+(D2-G#5, 43 notes); lines 19-37 load decoded recordings; lines 48-52 calculate
+MIDI pitch; lines 55-82 play buffers through a gain envelope, changing playback
+rate for pitches beyond the recorded range; lines 96-113 schedule the chord.
+This confirms sampled playback, not the earlier oscillator/filter signal chain.
+
+[Recording provenance and licence](https://github.com/SonghaiFan/frankie-guitar/blob/bb992bd40f43e97c5b960aba6f93da0112349ce7/public/audio/guitar/README.md)
+identifies Mohammed Alkooheji's Acoustic Guitar Notes Dataset, version 3, the
+43 adapted steel-string recordings and CC BY-SA 4.0 terms. The public page's
+MIDI/audio-engine citations now pin this release revision. The static voicing
+note sequences remain valid because the MIDI basis and calculation are unchanged.
+Chord-engine citations keep their original immutable source snapshot.
+
 ## Owning sources
 
 Local source snapshot: `6f47f99c7d356496c0c5fdbbfea2f7eaab388f8d`.

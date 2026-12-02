@@ -12,6 +12,7 @@ import shutil
 H = lambda v: html.escape(str(v), quote=True)
 SNAPSHOT='6f47f99c7d356496c0c5fdbbfea2f7eaab388f8d'
 CODE=f'https://github.com/SonghaiFan/frankie-guitar/blob/{SNAPSHOT}/'
+AUDIO_CODE='https://github.com/SonghaiFan/frankie-guitar/blob/bb992bd40f43e97c5b960aba6f93da0112349ce7/'
 DADDARIO='https://www.daddario.com/blogs/guitar/guitarists-guide-to-the-caged-system'
 FENDER='https://www.fender.com/articles/setup/standard-tuning-how-eadgbe-came-to-be'
 COPY={
@@ -101,10 +102,10 @@ def redesign(repo,out):
 <section class="opening"><div class="opening-copy"><p class="eyebrow">{H(c['label'])}</p><h1>{heading('title')}</h1><p class="intro">{H(c['intro'])}</p><a class="button" href="{H(cfg['app_url'])}">{H(c['open'])}<span aria-hidden="true">↗</span></a></div><figure class="app-scene" id="screens"><img src="{p}media/caged-c.png" alt="{H(c['alt'])}" width="1480" height="1259" fetchpriority="high"><figcaption>{H(c['caption'])}</figcaption></figure></section>
 <div class="essay-lead"><p>{H(c['lead'])}</p></div>
 <article class="essay">
-<section class="essay-section" id="harmony"><h2>{heading('chord_title')}</h2><div class="prose">{paragraphs('chord_p1','chord_p2')}{voice}<p class="sources">{source(CODE+'constants.ts#L75-L79',c['chord_source'])} · {source(CODE+'utils/audioEngine.ts#L15-L44','MIDI')}</p></div></section>
+<section class="essay-section" id="harmony"><h2>{heading('chord_title')}</h2><div class="prose">{paragraphs('chord_p1','chord_p2')}{voice}<p class="sources">{source(CODE+'constants.ts#L75-L79',c['chord_source'])} · {source(AUDIO_CODE+'utils/audioEngine.ts#L7-L52','MIDI')}</p></div></section>
 <section class="essay-section" id="caged"><h2>{heading('caged_title')}</h2><div class="prose">{paragraphs('caged_p1')}<p class="sources">{source(DADDARIO,c['caged_source'])}</p>{paragraphs('caged_p2')}<figure class="tuning-figure"><div class="tuning-line" aria-label="E A D G B E; 5 5 5 4 5">{tuning}</div><figcaption>{H(c['tuning_caption'])}</figcaption></figure><p class="sources">{source(FENDER,c['tuning_source'])}</p>{paragraphs('caged_p3')}<p class="sources">{source(CODE+'utils/chordEngine.ts#L184-L239',c['badge_source'])}</p></div></section>
 <section class="essay-section" id="use"><h2 id="features">{heading('engine_title')}</h2><div class="prose">{paragraphs('engine_p1')}<p class="equation">{H(c['equation'])}</p>{paragraphs('engine_p2')}<p class="sources">{source(CODE+'utils/chordEngine.ts#L246-L396',c['engine_source'])}</p>{paragraphs('engine_p3','engine_p4')}<p class="sources">{source(CODE+'utils/chordEngine.ts#L294-L497',c['ranking_source'])}</p></div></section>
-<section class="essay-section" id="start"><h2>{heading('sound_title')}</h2><div class="prose">{paragraphs('sound_p1')}<div class="signal-chain" aria-label="{H(' → '.join(c['signal']))}">{''.join('<span>'+H(s)+'</span>'+('<i aria-hidden="true">→</i>' if i<3 else '') for i,s in enumerate(c['signal']))}</div>{paragraphs('sound_p2')}<p class="sources">{source(CODE+'utils/audioEngine.ts',c['sound_source'])}</p></div></section>
+<section class="essay-section" id="start"><h2>{heading('sound_title')}</h2><div class="prose">{paragraphs('sound_p1')}<div class="signal-chain" aria-label="{H(' → '.join(c['signal']))}">{''.join('<span>'+H(s)+'</span>'+('<i aria-hidden="true">→</i>' if i<3 else '') for i,s in enumerate(c['signal']))}</div>{paragraphs('sound_p2')}<p class="sources">{source(AUDIO_CODE+'utils/audioEngine.ts#L19-L113',c['sound_source'])}</p></div></section>
 </article><div class="essay-end"><p>{H(c['end'])}</p><nav aria-label="{H(c['sources'])}">{source(DADDARIO,'D’Addario: CAGED')}{source(FENDER,'Fender: EADGBE')}{source('https://github.com/'+cfg['repository'],c['source_code'])}</nav></div></main>'''
         original=original[:main.start()]+content+original[main.end():]
         original=re.sub(r'<link rel="stylesheet" href="[^\"]*style.css">','',original)

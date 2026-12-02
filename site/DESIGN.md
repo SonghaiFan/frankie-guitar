@@ -18,8 +18,9 @@ step-by-step UI tutorial. Existing capture/provenance files remain in the repo.
 
 `site/RESEARCH.md` was written before this composition. Its per-claim ledger
 separates implementation facts, musical context, arithmetic inference and
-unknowns. Owning sources are the actual chord/audio engine at immutable commit
-`6f47f99c7d356496c0c5fdbbfea2f7eaab388f8d`, D’Addario's CAGED teaching and
+unknowns. Owning sources are the chord engine at immutable commit
+`6f47f99c7d356496c0c5fdbbfea2f7eaab388f8d`, the current recorded-note audio
+engine at `bb992bd40f43e97c5b960aba6f93da0112349ce7`, D’Addario's CAGED teaching and
 Fender's standard-tuning explanation. No invented founder story is included.
 
 The reader story is:
@@ -27,7 +28,7 @@ The reader story is:
 - The same C/E/G pitch-class identity can have different octave arrangements.
 - CAGED connects familiar major-form families within standard-tuning geometry.
 - The code enumerates matching string/fret options, prunes, filters and ranks.
-- A second representation turns string/fret choices into synthesized sound.
+- A second representation turns string/fret choices into recorded-note playback.
 
 Exact badge recognition is distinguished from the softer ranking score. The
 search budget and ergonomic heuristics are explained as implementation choices,
@@ -51,7 +52,7 @@ App UI:
 1. Two pitch sequences, calculated from the actual MIDI basis and documented C
    voicings, reduce to the same C/E/G pitch classes.
 2. E–A–D–G–B–E alongside 5/5/5/4/5 makes the tuning assumption visible.
-3. Pitch → oscillator → filter → envelope gives the synthesis paragraph a small
+3. Pitch → recording → playback rate → envelope gives the audio paragraph a small
    signal-chain summary.
 
 These figures are typography/HTML, not imitation product controls or copied
