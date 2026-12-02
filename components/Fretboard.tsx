@@ -3,7 +3,7 @@ import React, { useEffect, useRef, useState, useMemo } from 'react';
 import { TuningDefinition, ChordVariation, ScaleDefinition, RootNote } from '../types';
 import { getNoteName, getNoteValue } from '../utils/chordEngine';
 import { CHORD_TYPES, SCALES } from '../constants';
-import { playNote, playChord } from '../utils/audioEngine';
+import { playNote, playChord, preloadAudio } from '../utils/audioEngine';
 
 interface FretboardProps {
   chordName: string;
@@ -38,6 +38,25 @@ const Fretboard: React.FC<FretboardProps> = ({
   totalVariations,
   onVariationChange
 }) => {
+  const [audioStatus, setAudioStatus] = useState('Loading guitar sounds…');
+  useEffect(() => {
+    let active = true;
+    preloadAudio().then(
+      () => { if (active) setAudioStatus(''); },
+      () => { if (active) setAudioStatus('Guitar sounds could not load. Tap a note to retry.'); }
+    );
+    return () => { active = false; };
+  }, []);
+
+  const reportPlayback = (playback: Promise<void>) => {
+    playback.then(
+      () => setAudioStatus(''),
+      () => setAudioStatus('Guitar sound could not play. Tap again to retry.')
+    );
+  };
+  const pluck = (stringIdx: number, fret: number) =>
+    reportPlayback(playNote(stringIdx, fret, tuning.offsets, capo));
+
   const touchStartRef = useRef<{ x: number; y: number; time: number } | null>(null);
   const [viewHeight, setViewHeight] = useState(0);
 
@@ -221,6 +240,7 @@ const Fretboard: React.FC<FretboardProps> = ({
   return (
     <div className="relative flex flex-col h-full w-full max-w-md mx-auto lg:max-w-none">
 
+      <div role="status" className="text-[10px] text-[#c29b6d]" aria-live="polite">{audioStatus}</div>
       {/* Chord Info Bar - Skeuomorphic "Display" (Unified for Mobile & Desktop) */}
       <div className="mb-3 lg:mb-6">
         <div className="flex items-center justify-between gap-3 px-4 py-3 lg:px-6 lg:py-5 rounded-2xl lg:rounded-[2rem] bg-[#0a0705] shadow-[inset_0_4px_12px_rgba(0,0,0,0.9),0_1px_0_rgba(255,255,255,0.05)] relative overflow-hidden">
@@ -229,7 +249,7 @@ const Fretboard: React.FC<FretboardProps> = ({
 
           <div className="flex items-center gap-4 lg:gap-6 relative z-10">
             <button
-              onClick={() => variation && playChord(variation.frets, tuning.offsets, capo)}
+              onClick={() => variation && reportPlayback(playChord(variation.frets, tuning.offsets, capo))}
               className="w-12 h-12 lg:w-16 lg:h-16 rounded-full bg-[#e6c190] text-[#1a110b] flex items-center justify-center shadow-[0_4px_10px_rgba(0,0,0,0.5),inset_0_1px_2px_rgba(255,255,255,0.4)] active:scale-95 active:translate-y-0.5 transition-all group/play"
               aria-label="Play Chord"
             >
@@ -451,7 +471,7 @@ const Fretboard: React.FC<FretboardProps> = ({
                       return (
                         <button
                           key={`ghost-${stringIdx}-${physicalFret}`}
-                          onClick={() => playNote(stringIdx, physicalFret - capo, tuning.offsets, capo)}
+                          onClick={() => pluck(stringIdx, physicalFret - capo)}
                           className="absolute w-8 h-8 z-40 flex items-center justify-center transition-opacity cursor-pointer"
                           style={{
                             top: `${topY}px`,
@@ -501,7 +521,7 @@ const Fretboard: React.FC<FretboardProps> = ({
                       return (
                         <button
                           key={`scale-${stringIdx}-${physicalFret}`}
-                          onClick={() => playNote(stringIdx, physicalFret - capo, tuning.offsets, capo)}
+                          onClick={() => pluck(stringIdx, physicalFret - capo)}
                           className="absolute w-8 h-8 z-40 flex items-center justify-center  transition-opacity cursor-pointer"
                           style={{
                             top: `${topY}px`,
@@ -588,7 +608,7 @@ const Fretboard: React.FC<FretboardProps> = ({
                     return (
                       <button
                         key={`marker-mute-${stringIdx}`}
-                        onClick={() => playNote(stringIdx, 0, tuning.offsets, capo)} // Play open string even if muted? Or maybe just don't play?
+                        onClick={() => pluck(stringIdx, 0)} // Play open string even if muted? Or maybe just don't play?
                         className="absolute flex items-center justify-center z-[60] cursor-pointer hover:scale-110 transition-transform"
                         style={{
                           top: `${markerY - 15}px`,
@@ -607,7 +627,7 @@ const Fretboard: React.FC<FretboardProps> = ({
                     return (
                       <button
                         key={`marker-open-${stringIdx}`}
-                        onClick={() => playNote(stringIdx, 0, tuning.offsets, capo)}
+                        onClick={() => pluck(stringIdx, 0)}
                         className="absolute flex items-center justify-center z-[60] cursor-pointer group/open"
                         style={{
                           top: `${markerY}px`,
@@ -637,7 +657,7 @@ const Fretboard: React.FC<FretboardProps> = ({
 
                   return (
                     <button key={`note-${stringIdx}`}
-                      onClick={() => playNote(stringIdx, fret, tuning.offsets, capo)}
+                      onClick={() => pluck(stringIdx, fret)}
                       className="absolute w-10 h-10 z-50 flex items-center justify-center animate-pop-in group cursor-pointer"
                       style={{
                         top: `${centerY}px`,

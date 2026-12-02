@@ -72,4 +72,13 @@ Banner sources and update instructions: [README artwork](readme/README.md).
 
 ## License
 
-This project is licensed under the MIT License.
+Application code is licensed under the MIT License. Guitar recordings are from
+[Mohammed Alkooheji’s Acoustic Guitar Notes Dataset](https://www.kaggle.com/datasets/mohammedalkooheji/guitar-notes-dataset),
+licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+See [recording credits and processing details](../public/audio/guitar/README.md).
+
+Playback uses 43 recorded steel-string pitches (D2–G#5), decoded and cached with
+Web Audio. Capo and alternate tunings use the corresponding MIDI pitch; notes
+outside the recorded range pitch-shift the nearest recording. Chords retain the
+40 ms low-to-high strum. The first load downloads about 1 MB of samples; playback
+errors show a retry message above the fretboard.

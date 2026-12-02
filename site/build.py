@@ -63,5 +63,12 @@ def build(repo, out):
     _build_native_intro(repo, out)
     _add_family_navigation(repo, out)
 
+# Recompose the existing real demos into four evidence-led value chapters.
+from landing import redesign
+_build_before_redesign = build
+def build(repo, out):
+    _build_before_redesign(repo, out)
+    redesign(repo, out)
+
 if __name__ == '__main__':
     parser=argparse.ArgumentParser();parser.add_argument('--out',default='_site');args=parser.parse_args();build(Path(__file__).resolve().parents[1],Path(args.out).resolve())
