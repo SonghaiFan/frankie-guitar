@@ -4,7 +4,7 @@
 
 <p align="center">查找和弦，比较不同指型，查看音符在指板上的位置。</p>
 
-<p align="center"><a href="https://songhaifan.github.io/frankie-guitar/">Introduction / 项目介绍</a> · <a href="https://timber-chord-finder.vercel.app">Open app / 打开应用</a> · <a href="https://github.com/SonghaiFan/frankie-guitar/issues">Issues</a></p>
+<p align="center"><a href="https://timber-chord-finder.vercel.app">Open app / 打开应用</a> · <a href="docs/guide.md">Guide / 指南</a> · <a href="https://github.com/SonghaiFan/frankie-guitar/issues">Issues</a></p>
 
 <p align="center"><img src="docs/readme/assets/current-mobile.png" width="320" alt="Frankie Guitar — actual application interface"></p>
 
@@ -24,6 +24,14 @@ npm run dev
 Open the local URL printed by Vite.
 
 打开 Vite 输出的本地地址即可访问。
+
+## One chord, several voicings / 同一和弦的不同指型
+
+C major contains C, E and G. Try another voicing to hear how changing the octave or doubling a note changes the sound. The finder maps candidates onto the current tuning and labels matching major forms with their CAGED shape.
+
+先选 C 大三和弦，再换一个指型，对照指板上的音名和听到的音区。播放使用 Mohammed Alkooheji 的吉他单音录音；采样来源和许可见下方。
+
+[Recordings and licence / 录音来源与许可](public/audio/guitar/README.md)
 
 ## Architecture & Structure / 技术栈与目录结构
 
