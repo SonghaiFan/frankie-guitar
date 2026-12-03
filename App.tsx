@@ -51,22 +51,12 @@ const App: React.FC = () => {
   const displayName = `${rootName} ${quality.name}${bass !== root ? ` / ${bassName}` : ''}`;
 
   return (
-    <div className="fixed inset-0 w-full h-full bg-[#120c08] flex items-center justify-center p-3 lg:p-8 font-sans text-[#e6c190] overflow-hidden">
+    <div className="fixed inset-0 w-full h-full bg-[#120c08] flex flex-col items-center justify-center px-3 pt-3 lg:px-8 lg:pt-8 font-sans text-[#e6c190] overflow-hidden">
 
       <WoodGrain />
 
-      {/* Recording attribution stays available alongside the instrument. */}
-      <a href={`${import.meta.env.BASE_URL}audio/guitar/README.md`} target="_blank" rel="noreferrer"
-        className="absolute bottom-2 left-4 right-40 z-50 text-[10px] leading-tight text-[#c29b6d] hover:underline">
-        Guitar audio: Mohammed Alkooheji · CC BY-SA 4.0
-      </a>
-      {/* Footer Credit */}
-      <div className="absolute bottom-2 right-4 z-50 text-[10px] text-[#c29b6d]/40 font-mono select-none">
-<a href="https://github.com/SonghaiFan" style={{ fontSize: 13, letterSpacing: "normal", textTransform: "none", whiteSpace: "nowrap", padding: "4px", color: "#e6c190" }}>songhai fan/范松海</a>
-      </div>
-
       {/* Main Container */}
-      <div className="relative z-10 w-full max-w-6xl h-full flex flex-col lg:flex-row gap-3 lg:gap-8">
+      <div className="relative z-10 w-full max-w-6xl min-h-0 flex-1 flex flex-col lg:flex-row gap-3 lg:gap-8">
 
         {/* Left Column: Controls */}
         {/* Mobile: Dynamic height based on expansion. Desktop: Full height. */}
@@ -118,6 +108,12 @@ const App: React.FC = () => {
         </div>
 
       </div>
+      <footer className="relative flex w-full max-w-6xl shrink-0 flex-wrap items-baseline justify-between gap-x-4 gap-y-1 py-2 font-mono text-[11px] leading-tight text-[#c29b6d]">
+        <a href={`${import.meta.env.BASE_URL}audio/guitar/README.md`} target="_blank" rel="noreferrer" className="hover:underline">
+          Guitar audio: Mohammed Alkooheji · CC BY-SA 4.0
+        </a>
+        <a href="https://github.com/SonghaiFan" className="text-[#e6c190] hover:underline">Made by Songhai Fan</a>
+      </footer>
     </div>
   );
 };
