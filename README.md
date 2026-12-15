@@ -8,6 +8,27 @@
 
 <p align="center"><img src="docs/readme/assets/app-desktop.jpg" width="760" alt="Frankie Guitar — chord controls, voicings, and interactive fretboard"></p>
 
+## One chord, several voicings / 同一和弦的不同指型
+
+Explore chord voicings up and down the neck, hear every note, and link familiar CAGED shapes across the fretboard:
+
+在整块指板上探索吉他和弦指型、随时试听音符，用 CAGED 形状连起每个把位：
+
+- **Any chord & quality / 任意根音与和弦类型**：Pick roots, bass notes, and qualities—from triads to sevenths, suspended, and extended chords—with clear interval formulas (`1 - 3 - 5`, etc.). / 涵盖大小三和弦、七和弦、挂留与延伸和弦，支持低音转位并标注组成音程公式。
+- **Listen as you browse / 边选边听**：Compare voicings across frets, strum the whole chord, or tap any note on the neck to hear recorded guitar samples by Mohammed Alkooheji. / 跨把位比较不同指型，一键扫弦试听，或轻点指板任意音符播放 Mohammed Alkooheji 的吉他单音录音。
+- **Match your guitar & CAGED shapes / 贴合你的吉他与 CAGED 把位**：Switch tuning presets, place a capo on any fret, flip for left-handed play, toggle sharps/flats or intervals, overlay scale tones, and inspect matching C-A-G-E-D shapes along the neck. / 支持调弦预设、任意品位变调夹、左手指板镜像、升降号与音程切换、音阶叠加以及 CAGED 把位标注。
+
+### Demo & Mobile / 动态演示与移动端
+
+<table>
+  <tr>
+    <td width="68%"><img src="docs/readme/assets/demo.gif" alt="Switching between chord voicings on the fretboard"><br>Voicing switching demo / 指型切换演示</td>
+    <td width="32%"><img src="docs/readme/assets/app-mobile.jpg" alt="Mobile chord controls and vertical fretboard view"><br>Mobile fretboard / 移动端指板</td>
+  </tr>
+</table>
+
+[Recordings and licence / 录音来源与许可](public/audio/guitar/README.md)
+
 ## Quick Start / 本地运行
 
 Requires Node.js and npm. No environment variables or API keys are needed.
@@ -24,20 +45,6 @@ npm run dev
 Open the local URL printed by Vite.
 
 打开 Vite 输出的本地地址即可访问。
-
-## One chord, several voicings / 同一和弦的不同指型
-
-Explore chord voicings up and down the neck, hear every note, and link familiar CAGED shapes across the fretboard:
-
-在整块指板上探索吉他和弦指型、随时试听音符，用 CAGED 形状连起每个把位：
-
-- **Any chord & quality / 任意根音与和弦类型**：Pick roots, bass notes, and qualities—from triads to sevenths, suspended, and extended chords—with clear interval formulas (`1 - 3 - 5`, etc.). / 涵盖大小三和弦、七和弦、挂留与延伸和弦，支持低音转位并标注组成音程公式。
-- **Listen as you browse / 边选边听**：Compare voicings across frets, strum the whole chord, or tap any note on the neck to hear recorded guitar samples by Mohammed Alkooheji. / 跨把位比较不同指型，一键扫弦试听，或轻点指板任意音符播放 Mohammed Alkooheji 的吉他单音录音。
-- **Match your guitar & CAGED shapes / 贴合你的吉他与 CAGED 把位**：Switch tuning presets, place a capo on any fret, flip for left-handed play, toggle sharps/flats or intervals, overlay scale tones, and inspect matching C-A-G-E-D shapes along the neck. / 支持调弦预设、任意品位变调夹、左手指板镜像、升降号与音程切换、音阶叠加以及 CAGED 把位标注。
-
-<p align="center"><img src="docs/readme/assets/app-mobile.jpg" width="320" alt="Frankie Guitar — mobile chord controls and vertical fretboard view"></p>
-
-[Recordings and licence / 录音来源与许可](public/audio/guitar/README.md)
 
 ## Architecture & Structure / 技术栈与目录结构
 

@@ -68,7 +68,6 @@ A beautiful, wood-themed guitar chord finder application built with React, TypeS
 npm run build
 ```
 
-Banner sources and update instructions: [README artwork](readme/README.md).
 
 ## License
 
